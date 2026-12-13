@@ -1,0 +1,49 @@
+CLEANING DONE
+- Duplicates removed: 7 (IDs 1062, 1063, 1064, 1065, 1066, 1067, 1068). Each is a re-entry of an earlier record with the same client name AND the same planet, same last_order date and same revenue. The lowest ID (original record) was kept:
+    1062 = 1040 Lights Celestial (Santraginus V)    1066 = 1016 Gallery Sirius (Ursa Minor Beta)
+    1063 = 1028 Bazaar Comet (Ursa Minor Beta)      1067 = 1008 Lights Orion (Betelgeuse V)
+    1064 = 1056 Boutique Stellar (Han Wavel)        1068 = 1039 Workshop Vega (Santraginus V)
+    1065 = 1045 Lights Arcturus (Vogsphere)
+  Raw file: 68 rows. Cleaned file: 61 rows. House Stellar (1001, Betelgeuse V) and House Stellar (1061, Han Wavel) were both kept: different planets, different contacts, different revenue.
+- Date corrections: 54 of 68 raw dates were converted to YYYY-MM-DD (14 were already correct). Formats found: DD.MM.YY (21, e.g. 12.10.17 -> 7417-10-12), DD/MM/YYYY (17, e.g. 19/05/7418 -> 7418-05-19) and "Month DD, YYYY" (16, e.g. April 27, 7418 -> 7418-04-27). Assumptions: day comes before month (proven by dates such as 19/05/7418 and 25.05.17, and confirmed by duplicate pairs such as 03/06/7418 = 7418-06-03), and a 2-digit year YY means 74YY (17 -> 7417, 18 -> 7418, 16 -> 7416).
+- Revenue corrections: all values are now plain numbers with 2 decimals. Fixed: 33 values with a space as thousands separator (e.g. "19 623.58"), 11 values with a decimal comma and a euro sign (e.g. "52 794,26 €" -> 52794.26), 2 values with an "EUR" prefix (1007 "EUR 0" -> 0.00; 1061 "EUR 7420" -> 7420.00). 8 clients have an EMPTY revenue (IDs 1002, 1003, 1013, 1014, 1017, 1022, 1023, 1054). These were left empty, not replaced by 0, because the source does not say whether the value is zero or unknown. They add nothing to any total.
+- Status standardisation: 51 of 68 raw statuses changed. active <- ACTIVE, Active, actif, yes. inactive <- INACTIVE, Inactive, inactif, no. "yes"/"no" are interpreted as active/inactive (an assumption; see Other corrections).
+- Planet name standardisation: 52 of 68 raw planet names changed to six names: Betelgeuse V (from Bételgeuse V, BETELGEUSE V, betelgeuse 5), Han Wavel (from han wavel, Han-Wavel), Magrathea (from MAGRATHEA, magrathéa), Santraginus V (from santraginus v, Santraginus 5), Ursa Minor Beta (from Ursa Minor β, ursa minor beta, UMB), Vogsphere (from vogsphere, Vogsphère). "UMB" is read as the abbreviation of Ursa Minor Beta (it appears on rows whose other fields fit no other planet); this is an assumption.
+- Other corrections: (1) Leading/trailing spaces removed from 11 client names (e.g. " Boutique Stellar "). (2) Contact of ID 1039 Workshop Vega was empty; the removed duplicate 1068 held workshop.vega@mail.gal, so it was kept on 1039 (no information lost). (3) 9 clients still have no contact (IDs 1002, 1022, 1033, 1034, 1041, 1042, 1050, 1052, 1055); nothing was invented. (4) Rows are sorted by id. (5) Ambiguity to note: Decor Orion (1033) and Bazaar Pulsar (1052) are "inactive" although they ordered in Sept/Oct 7418; the status was kept as given and flagged in the recommendations.
+
+ACTIVE CLIENTS TO FOLLOW UP
+
+| id | Client | Planet |
+|----|--------|--------|
+| 1002 | Space Zenith | Betelgeuse V |
+| 1003 | Studio Zenith | Betelgeuse V |
+| 1007 | Gallery Arcturus | Betelgeuse V |
+| 1013 | Studio Celestial | Betelgeuse V |
+| 1017 | Decor Nebula | Ursa Minor Beta |
+| 1020 | Studio Quasar | Ursa Minor Beta |
+| 1022 | Space Comet | Ursa Minor Beta |
+| 1023 | Counter Zenith | Ursa Minor Beta |
+| 1053 | Workshop Eclipse | Han Wavel |
+| 1054 | Boutique of the North | Han Wavel |
+
+(Active clients whose last_order is before 7418-01-01. Last orders range from 7416-06-04 (1054) to 7417-11-05 (1022).)
+
+RECOMMENDATIONS FOR MAREK
+
+1. Protect the five biggest accounts before and during the move. Decor Arcturus (EUR 83,963.23), Lights Orion (EUR 80,896.51), Lights Arcturus (EUR 80,642.40), Bazaar Eclipse (EUR 74,358.10) and Decor Zenith (EUR 73,084.88) together bring EUR 392,945.12, i.e. 37.1% of the EUR 1,059,764.79 total, from 5 of 61 clients. All five are active. Three of them have their latest recorded order early in 7418 (Bazaar Eclipse 7418-01-29, Decor Arcturus 7418-02-09, Decor Zenith 7418-04-10), so give each a named account owner and a personal call about delivery and contact arrangements after the move.
+
+2. Run a win-back campaign on the inactive clients, starting with Magrathea and Han Wavel. The 11 inactive clients represent EUR 146,923.53 (13.9% of revenue). Five of them hold EUR 126,572.02 (86% of that): Decor Orion (Magrathea, EUR 46,638.44), Bazaar Pulsar (Han Wavel, EUR 26,815.06), Bazaar Andromeda (Betelgeuse V, EUR 22,176.37), Decor Stellar (Santraginus V, EUR 18,125.84) and Counter Orion (Han Wavel, EUR 12,816.31). The problem is sharpest on the destination planet: Decor Orion alone is 44% of Magrathea's EUR 105,850.48, and inactive clients are 48% of Han Wavel's EUR 82,855.05 (Chart 3). Decor Orion and Bazaar Pulsar ordered as recently as 7418-09-10 and 7418-10-11, so first check whether their "inactive" status is simply outdated.
+
+3. Check the 10 "active" clients who have not ordered since the start of 7418, then update or reclassify them. They are 10 of 49 active clients (20%); 4 are on Betelgeuse V, 4 on Ursa Minor Beta and 2 on Han Wavel. Their recorded 7418 revenue is EUR 0 for 3 of them (1007, 1020, 1053) and missing for the other 7, so they currently add nothing to the figures. Make one contact attempt per client before the move; those that do not answer should be reclassified as inactive, which makes the active list realistic and avoids spending moving effort on dormant accounts. Also fill the missing revenue and the 9 missing contact addresses in the source system.
+
+VALIDATION AND QUALITY CONTROL
+
+1. Unique customer records: 61 expected, 61 obtained. PASS.
+2. Duplicates removed: 7 expected, 7 obtained (1062-1068). PASS.
+3. House Stellar on Betelgeuse V (1001) and on Han Wavel (1061) are both present. PASS.
+4. Sum of revenue_last_year: expected approx. EUR 1,059,764.79, obtained EUR 1,059,764.79 (difference EUR 0.00, no valid record was altered to reach it). PASS.
+5. Follow-up list: 10 active clients with no order before 7418-01-01 found by rule, no manual selection. PASS.
+6. Chart 1 (revenue by planet), Chart 2 (top 5) and Chart 3 (active vs inactive by planet) are produced from clean_clients.csv by clean_and_analyse.py; the planet totals add up to EUR 1,059,764.79 and the top-5 total equals EUR 392,945.12. PASS.
+No discrepancies were found, so no investigation of exceptions was needed.
+
+Chart 3 explanation: it splits each planet's revenue into active and inactive clients, showing where revenue already depends on clients who have stopped ordering. It supports the decision on where to spend win-back effort first (Magrathea and Han Wavel).

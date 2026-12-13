@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumio Move Manager</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;color:#1f2937} .container{max-width:1000px;margin:auto;padding:20px}h1{text-align:center;color:#1e3a8a}.card{background:#fff;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 4px 12px rgba(0,0,0,.08)}.countdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}.time-box{background:#1e3a8a;color:#fff;padding:18px;border-radius:12px;text-align:center}.time-box .num{font-size:2rem;font-weight:bold}.task-row{display:flex;gap:10px;flex-wrap:wrap}.task-row input{flex:1;min-width:220px;padding:12px}.btn{padding:12px 16px;border:none;border-radius:10px;background:#2563eb;color:#fff;cursor:pointer}.btn:hover{background:#1d4ed8}ul{list-style:none;padding:0}.task-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e5e7eb}.task-text{flex:1;word-break:break-word}.completed{text-decoration:line-through;color:#6b7280}.delete{background:#dc2626}.progress-wrap{width:100%;height:22px;background:#e5e7eb;border-radius:999px;overflow:hidden}.progress-bar{height:100%;width:0;background:#10b981;transition:.3s}#emptyMessage{text-align:center;color:#6b7280;padding:10px} @media(max-width:600px){.time-box .num{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Lumio Move Manager</h1>
+<div class="card">
+<h2>Moving Countdown</h2>
+<div class="countdown">
+<div class="time-box"><div id="days" class="num">0</div><div>Days</div></div>
+<div class="time-box"><div id="hours" class="num">0</div><div>Hours</div></div>
+<div class="time-box"><div id="minutes" class="num">0</div><div>Minutes</div></div>
+<div class="time-box"><div id="seconds" class="num">0</div><div>Seconds</div></div>
+</div><p id="countdownMessage"></p>
+</div>
+<div class="card">
+<h2>Task Management</h2>
+<div class="task-row"><input id="taskInput" type="text" placeholder="Enter a moving task"><button class="btn" id="addBtn">Add Task</button></div>
+<div id="emptyMessage">No tasks yet. Add your first task.</div>
+<ul id="taskList"></ul>
+</div>
+<div class="card">
+<h2>Progress</h2>
+<p>Total Tasks: <span id="totalTasks">0</span></p>
+<p>Completed Tasks: <span id="completedTasks">0</span></p>
+<p>Completion: <span id="percent">0%</span></p>
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+</div>
+</div>
+<script>
+const STORAGE_KEY='lumioMoveTasks';
+let tasks=[];
+function saveTasks(){localStorage.setItem(STORAGE_KEY,JSON.stringify(tasks));}
+function loadTasks(){try{const data=JSON.parse(localStorage.getItem(STORAGE_KEY));tasks=Array.isArray(data)?data:[];}catch(e){tasks=[];}}
+function updateProgress(){const total=tasks.length;const completed=tasks.filter(t=>t.completed).length;const pct=total===0?0:Math.round((completed/total)*100);document.getElementById('totalTasks').textContent=total;document.getElementById('completedTasks').textContent=completed;document.getElementById('percent').textContent=pct+'%';document.getElementById('progressBar').style.width=pct+'%';}
+function renderTasks(){const ul=document.getElementById('taskList');ul.innerHTML='';document.getElementById('emptyMessage').style.display=tasks.length?'none':'block';tasks.forEach(task=>{const li=document.createElement('li');li.className='task-item';const cb=document.createElement('input');cb.type='checkbox';cb.checked=task.completed;cb.onchange=()=>{task.completed=cb.checked;saveTasks();renderTasks();};const span=document.createElement('span');span.className='task-text'+(task.completed?' completed':'');span.textContent=task.text;const del=document.createElement('button');del.textContent='Delete';del.className='btn delete';del.onclick=()=>{tasks=tasks.filter(t=>t.id!==task.id);saveTasks();renderTasks();};li.append(cb,span,del);ul.appendChild(li);});updateProgress();}
+function addTask(){const input=document.getElementById('taskInput');const text=input.value.trim();if(!text){alert('Please enter a task.');return;}tasks.push({id:Date.now()+Math.random(),text,completed:false});input.value='';saveTasks();renderTasks();}
+document.getElementById('addBtn').addEventListener('click',addTask);document.getElementById('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTask();});
+function updateCountdown(){const target=new Date('2027-01-17T08:00:00');const now=new Date();const diff=target-now;const msg=document.getElementById('countdownMessage');if(diff<=0){document.getElementById('days').textContent=0;document.getElementById('hours').textContent=0;document.getElementById('minutes').textContent=0;document.getElementById('seconds').textContent=0;msg.textContent='The moving date has passed.';return;}const days=Math.floor(diff/86400000);const hours=Math.floor((diff%86400000)/3600000);const minutes=Math.floor((diff%3600000)/60000);const seconds=Math.floor((diff%60000)/1000);daysEl.textContent=days;hoursEl.textContent=hours;minutesEl.textContent=minutes;secondsEl.textContent=seconds;msg.textContent='Target move date: January 17, 2027 at 08:00 AM';}
+const daysEl=document.getElementById('days'),hoursEl=document.getElementById('hours'),minutesEl=document.getElementById('minutes'),secondsEl=document.getElementById('seconds');
+loadTasks();renderTasks();updateCountdown();setInterval(updateCountdown,1000);
+</script>
+</body></html>
